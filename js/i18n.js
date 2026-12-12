@@ -28,7 +28,7 @@
       nav_how: "Comment ça marche",
       nav_credits: "Nos crédits",
       nav_faq: "FAQ",
-      btn_contacted: "Être contacté",
+      btn_contacted: "Remplir le formulaire",
 
       /* ---- Hero ---- */
       badge: "Intermédiaire de crédit · Belgique &amp; France",
@@ -39,8 +39,8 @@
       hero_rot4: "voiture",
       hero_sr: "projet",
       hero_post: "mérite un vrai conseiller.",
-      lead: "Laissez-nous vos coordonnées. Un conseiller vous rappelle, étudie votre budget avec vous et vous accompagne jusqu'à la signature avec un prêteur agréé.",
-      btn_hero_contact: "Être contacté par un conseiller",
+      lead: "Remplissez le formulaire en 2 minutes. Dès votre dossier validé, votre argent est versé sur votre compte en 48 h maximum. Simple, rapide et sans paperasse.",
+      btn_hero_contact: "Remplir le formulaire",
       btn_how: "Comment ça marche",
       check1: "Sans engagement",
       check2: "Un humain au téléphone",
@@ -112,7 +112,7 @@
       /* ---- CTA ---- */
       cta_h2: "Parlons de votre projet.",
       cta_p: "Deux minutes pour la demande, un conseiller pour la suite.",
-      cta_btn: "Être contacté par un conseiller",
+      cta_btn: "Remplir le formulaire",
 
       /* ---- Pied de page ---- */
       foot_legal_link: "Mentions légales",
@@ -226,7 +226,7 @@
       nav_how: "Hoe het werkt",
       nav_credits: "Onze kredieten",
       nav_faq: "FAQ",
-      btn_contacted: "Word gecontacteerd",
+      btn_contacted: "Formulier invullen",
 
       /* ---- Hero ---- */
       badge: "Kredietbemiddelaar · België &amp; Frankrijk",
@@ -237,8 +237,8 @@
       hero_rot4: "auto",
       hero_sr: "project",
       hero_post: "verdient een echte adviseur.",
-      lead: "Laat ons uw gegevens na. Een adviseur belt u terug, bekijkt samen met u uw budget en begeleidt u tot de ondertekening bij een erkende kredietgever.",
-      btn_hero_contact: "Word gebeld door een adviseur",
+      lead: "Vul het formulier in 2 minuten in. Zodra uw dossier is goedgekeurd, staat het geld binnen 48 uur op uw rekening. Simpel, snel en zonder papierwerk.",
+      btn_hero_contact: "Formulier invullen",
       btn_how: "Hoe het werkt",
       check1: "Vrijblijvend",
       check2: "Een echt mens aan de telefoon",
@@ -310,7 +310,7 @@
       /* ---- CTA ---- */
       cta_h2: "Laten we het over uw project hebben.",
       cta_p: "Twee minuten voor de aanvraag, een adviseur voor de rest.",
-      cta_btn: "Word gebeld door een adviseur",
+      cta_btn: "Formulier invullen",
 
       /* ---- Voettekst ---- */
       foot_legal_link: "Wettelijke vermeldingen",
