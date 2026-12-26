@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/test.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
