@@ -9,6 +9,26 @@ const RATE_LIMITS = new Map();
 const RATE_WINDOW = 10 * 60 * 1000;
 const RATE_MAX = 5;
 
+async function postToDiscord(webhookUrl, discordMessage) {
+  const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(discordMessage)
+  };
+  let response = await fetch(webhookUrl, options);
+
+  if (response.status === 429) {
+    const retryPayload = await response.json().catch(() => null);
+    const retryAfter = response.headers?.get?.('retry-after') ?? retryPayload?.retry_after;
+    const delay = Math.min(Math.max(Number(retryAfter) || 0, 0), 2) * 1000;
+    await new Promise(resolve => setTimeout(resolve, delay));
+    response = await fetch(webhookUrl, options);
+  }
+
+  if (!response.ok) throw new Error(`Discord API error: ${response.status}`);
+  return response;
+}
+
 export default async function handler(req, res) {
   // Accepte seulement les requêtes POST
   if (req.method !== 'POST') {
@@ -91,16 +111,7 @@ export default async function handler(req, res) {
   };
 
   try {
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(discordMessage)
-    });
-
-    if (!response.ok) {
-      throw new Error(`Discord API error: ${response.status}`);
-    }
-
+    await postToDiscord(webhookUrl, discordMessage);
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('Discord webhook error:', error);
