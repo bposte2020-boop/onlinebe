@@ -17,6 +17,11 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Origin not allowed' });
   }
 
+  const serializedBody = JSON.stringify(req.body);
+  if (Buffer.byteLength(serializedBody || '', 'utf8') > 4096) {
+    return res.status(413).json({ error: 'Payload too large' });
+  }
+
   const data = req.body;
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     return res.status(400).json({ error: 'Invalid JSON payload' });
