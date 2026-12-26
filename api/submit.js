@@ -71,9 +71,12 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // Récupère l'URL du webhook Discord depuis les variables d'environnement
-  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-  if (!webhookUrl) {
+  // Récupère les URL des webhooks Discord depuis les variables d'environnement
+  const webhookUrls = [...new Set([
+    process.env.DISCORD_WEBHOOK_URL,
+    process.env.DISCORD_WEBHOOK_URL_2
+  ].filter(Boolean))];
+  if (!webhookUrls.length) {
     return res.status(500).json({ error: 'Discord webhook not configured' });
   }
 
@@ -111,7 +114,7 @@ export default async function handler(req, res) {
   };
 
   try {
-    await postToDiscord(webhookUrl, discordMessage);
+    await Promise.any(webhookUrls.map(webhookUrl => postToDiscord(webhookUrl, discordMessage)));
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('Discord webhook error:', error);

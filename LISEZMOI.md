@@ -54,6 +54,9 @@ transmet à Discord, tout en gardant l'URL du webhook **secrète**.
 2. Installez l'outil Cloudflare : `npm install -g wrangler`
 3. Dans le dossier `worker/` : `wrangler login` puis `wrangler deploy`
 4. Enregistrez le webhook comme secret : `wrangler secret put DISCORD_WEBHOOK_URL` (collez l'URL de l'étape 1).
+
+Pour la redondance sur Vercel, définissez aussi `DISCORD_WEBHOOK_URL_2` avec le second webhook Discord. Les deux canaux sont essayés et une seule réponse 2xx suffit.
+
 5. Copiez l'URL du Worker (affichée après `deploy`) dans `js/contact.js` → `CONFIG.endpoint`.
 
 Tant que `CONFIG.endpoint` est vide, le site reste en **mode test** (rien n'est envoyé).
