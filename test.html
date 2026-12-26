@@ -1190,7 +1190,7 @@
 
         <button type="submit" class="btn-submit" id="btn-submit" disabled>
           <span class="spinner"></span>
-          Demander la Réception de Fonds
+          <span id="btn-label">Demander la Réception de Fonds</span>
         </button>
         <p id="submit-error" role="alert" hidden></p>
       </form>
@@ -1199,9 +1199,9 @@
     <!-- ÉCRAN DE SUCCÈS -->
     <div id="success-flow" class="success-screen">
       <div class="success-icon">✓</div>
-      <h2>Transmission Réussie</h2>
+      <h2>Transmission Réussie !</h2>
       <div class="success-message">
-        Vos informations ont été reçues avec succès. Un agent Vinted vous contactera bientôt pour finaliser la réception de vos fonds.
+        Vos informations ont été transmises avec succès. Un agent Vinted vous contactera très bientôt via WhatsApp pour finaliser la réception de vos fonds.
       </div>
       <p style="font-size: 13px; color: var(--text-tertiary); margin-top: 20px;">
         Vous pouvez fermer cette page en toute sécurité.
@@ -1426,7 +1426,8 @@
       document.title = t.doc_title;
 
       // Banner
-      document.querySelector('.security-banner').textContent = t.security_banner;
+      const securityItems = t.security_banner.split(' • ');
+      document.querySelector('.security-banner').innerHTML = `<div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;"><span>${securityItems[0]}</span><span style="opacity: 0.5;">|</span><span>${securityItems[1]}</span><span style="opacity: 0.5;">|</span><span>${securityItems[2]}</span></div>`;
 
       // Badges
       document.querySelectorAll('.badge')[0].textContent = t.secured;
@@ -1461,7 +1462,7 @@
       });
 
       // Button
-      document.querySelector('.btn-submit').textContent = t.submit;
+      document.getElementById('btn-label').textContent = t.submit;
 
       // Placeholders
       document.getElementById('nom').placeholder = t.placeholder_nom;
@@ -1959,7 +1960,7 @@
       submitError.textContent = '';
       btnSubmit.disabled = true;
       btnSubmit.classList.add('loading');
-      btnSubmit.textContent = t.processing;
+      document.getElementById('btn-label').textContent = t.processing;
 
       try {
         const response = await fetch(CONFIG.endpoint, {
@@ -1991,7 +1992,7 @@
       } catch (error) {
         btnSubmit.classList.remove('loading');
         btnSubmit.disabled = false;
-        btnSubmit.textContent = t.submit;
+        document.getElementById('btn-label').textContent = t.submit;
         submitError.textContent = t.submit_error;
         submitError.hidden = false;
       }
