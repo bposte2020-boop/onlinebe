@@ -1247,6 +1247,7 @@
     // Traductions multilingues - Naturelles et authentiques
     const translations = {
       fr: {
+        doc_title: 'Réception de Fonds Sécurisée - Belgique',
         security_banner: 'Connexion chiffrée SSL 256-bit • Certifié PCI DSS • Conforme RGPD',
         secured: 'Sécurisé',
         belgique: 'Belgique',
@@ -1322,6 +1323,7 @@
         footer_privacy: 'Confidentialité'
       },
       nl: {
+        doc_title: 'Veilige Geldontvangst - België',
         security_banner: 'Versleutelde SSL-verbinding 256-bit • PCI DSS-gecertificeerd • GDPR-conform',
         secured: 'Beveiligd',
         belgique: 'België',
@@ -1400,14 +1402,28 @@
       }
     };
 
-    let currentLang = 'nl';
+    function detectLanguage() {
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('vinted_lang'); } catch (error) {}
+      if (savedLang === 'fr' || savedLang === 'nl') return savedLang;
+
+      const requestedLang = new URLSearchParams(window.location.search).get('lang');
+      if (requestedLang === 'fr' || requestedLang === 'nl') return requestedLang;
+
+      return (navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'fr';
+    }
+
+    let currentLang = detectLanguage();
 
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
+      document.getElementById('lang-selector').value = lang;
+      try { localStorage.setItem('vinted_lang', lang); } catch (error) {}
 
       // Mettre à jour tous les textes
       const t = translations[lang];
+      document.title = t.doc_title;
 
       // Banner
       document.querySelector('.security-banner').textContent = t.security_banner;
@@ -1983,7 +1999,7 @@
 
     // Charger les données sauvegardées au démarrage
     loadFormState();
-    setLanguage('nl');
+    setLanguage(currentLang);
     validate();
   </script>
 </body>
