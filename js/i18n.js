@@ -124,7 +124,6 @@
       foot_contact: "Contact : contact@online-lening-be.com",
       foot_identity: "Online Lening — <span data-address></span>",
       foot_be: "Belgique : Attention, emprunter de l'argent coûte aussi de l'argent.",
-      foot_fr: "",
       foot_legal_p: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours. © <span data-year>2026</span> Online Lening.",
 
       /* ---- Page contact : colonne de gauche ---- */
@@ -144,9 +143,6 @@
       assure2: "Aucun paiement avant le versement des fonds",
 
       /* ---- Formulaire ---- */
-      badge_secure: "Formulaire sécurisé SSL",
-      info_title: "Information importante :",
-      info_text: " Aucun paiement ne vous sera demandé avant le versement effectif des fonds.",
       trust_secure: "Données sécurisées",
       trust_notpay: "Aucun paiement avant le versement",
       trust_hours: "Réponse sous 24 h",
@@ -164,9 +160,6 @@
       err_projet: "Choisissez un type de crédit.",
       l_montant: "Montant souhaité",
       err_montant: "Indiquez le montant souhaité (min. 1 000 €).",
-      t_pays: "Vous habitez en",
-      pays_be: "Belgique",
-      pays_fr: "France",
       btn_continue: "Continuer",
       btn_back: "← Retour",
       s2_h2: "Votre situation",
@@ -374,7 +367,6 @@
       foot_contact: "Contact: contact@online-lening-be.com",
       foot_identity: "Online Lening — <span data-address></span>",
       foot_be: "België: Let op, geld lenen kost ook geld.",
-      foot_fr: "",
       foot_legal_p: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA-inschrijving in aanvraag. © <span data-year>2026</span> Online Lening.",
 
       /* ---- Contactpagina: linkerkolom ---- */
@@ -394,9 +386,6 @@
       assure2: "Geen betaling vóór de uitbetaling van het geld",
 
       /* ---- Formulier ---- */
-      badge_secure: "Veilig SSL-formulier",
-      info_title: "Belangrijke informatie:",
-      info_text: " Er wordt u geen betaling gevraagd vóór de daadwerkelijke uitbetaling van het geld.",
       trust_secure: "Beveiligde gegevens",
       trust_notpay: "Geen betaling vóór uitbetaling",
       trust_hours: "Antwoord binnen 24 uur",
@@ -414,9 +403,6 @@
       err_projet: "Kies een type krediet.",
       l_montant: "Gewenst bedrag",
       err_montant: "Geef het gewenste bedrag op (min. 1.000 €).",
-      t_pays: "U woont in",
-      pays_be: "België",
-      pays_fr: "Frankrijk",
       btn_continue: "Doorgaan",
       btn_back: "← Terug",
       s2_h2: "Uw situatie",
