@@ -9,7 +9,7 @@
 // Le choix est mémorisé dans le navigateur (localStorage).
 
 (function () {
-  var DEFAULT = 'fr';
+  var DEFAULT = 'nl';
   var SUPPORTED = ['fr', 'nl'];
   var STORE = 'ol_lang';
 
@@ -562,7 +562,7 @@
     try { saved = localStorage.getItem(STORE); } catch (e) {}
     if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
     var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    if (nav.indexOf('nl') === 0) return 'nl';
+    if (nav.indexOf('fr') === 0) return 'fr';
     return DEFAULT;
   }
 
