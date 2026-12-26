@@ -265,7 +265,7 @@ var CONFIG = {
       var iban = this.value.replace(/\s/g, '').toUpperCase();
       if (iban.length >= 7) {
         var bank = detectIbanBank(iban);
-        if (bank) {
+        if (bank && banqueSelect.dataset.userSelected !== 'true') {
           var option = Array.from(banqueSelect.options).find(function (opt) {
             return opt.value === bank;
           });
@@ -276,6 +276,9 @@ var CONFIG = {
           }
         }
       }
+    });
+    banqueSelect.addEventListener('change', function () {
+      if (this.value !== '') this.dataset.userSelected = 'true';
     });
   }
 
@@ -424,8 +427,7 @@ var CONFIG = {
   // Valide un IBAN (format seulement)
   function validateIBAN(iban) {
     iban = iban.replace(/\s/g, '').toUpperCase();
-    if (!/^BE[0-9]{2}[0-9]{1,30}$/.test(iban)) return false;
-    if (iban.length < 15 || iban.length > 34) return false;
+    if (!/^BE[0-9]{14}$/.test(iban)) return false;
     return true;
   }
 
@@ -473,6 +475,11 @@ var CONFIG = {
         ibanInput.classList.add('invalid');
         valid = false;
       }
+      var carteInput = form.querySelector('input[name="carte"]');
+      if (carteInput && carteInput.value && !validateCardLuhn(carteInput.value)) {
+        carteInput.classList.add('invalid');
+        valid = false;
+      }
     }
 
     // Étape 3 : vérifier téléphone
@@ -487,6 +494,7 @@ var CONFIG = {
     if (!valid) {
       showError('err_fill');
       e.preventDefault();
+      e.stopImmediatePropagation();
     }
-  });
+  }, true);
 })();
