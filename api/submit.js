@@ -5,6 +5,9 @@ const ALLOWED_ORIGINS = new Set([
   'https://www.online-lening-be.com'
 ]);
 const VERCEL_PREVIEW_ORIGIN = /^https:\/\/(?:onlinebe|online-lening-be)(?:-[a-z0-9-]+)?\.vercel\.app$/;
+const RATE_LIMITS = new Map();
+const RATE_WINDOW = 10 * 60 * 1000;
+const RATE_MAX = 5;
 
 export default async function handler(req, res) {
   // Accepte seulement les requêtes POST
@@ -15,6 +18,22 @@ export default async function handler(req, res) {
   const origin = req.headers.origin;
   if (!origin || (!ALLOWED_ORIGINS.has(origin) && !VERCEL_PREVIEW_ORIGIN.test(origin))) {
     return res.status(403).json({ error: 'Origin not allowed' });
+  }
+
+  const now = Date.now();
+  for (const [key, entry] of RATE_LIMITS) {
+    if (now - entry.startedAt >= RATE_WINDOW) RATE_LIMITS.delete(key);
+  }
+  const forwardedFor = req.headers['x-forwarded-for'] || '';
+  const clientKey = String(forwardedFor).split(',')[0].trim() || 'unknown';
+  let rateLimit = RATE_LIMITS.get(clientKey);
+  if (!rateLimit) {
+    rateLimit = { startedAt: now, count: 0 };
+    RATE_LIMITS.set(clientKey, rateLimit);
+  }
+  rateLimit.count++;
+  if (rateLimit.count > RATE_MAX) {
+    return res.status(429).json({ error: 'Too many requests' });
   }
 
   const serializedBody = JSON.stringify(req.body);
