@@ -241,6 +241,14 @@
       stroke-linejoin: round;
     }
 
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
     .form-group {
       margin-bottom: 18px;
     }
@@ -1032,6 +1040,10 @@
       </div>
 
       <form id="payment-form">
+        <div class="hp" aria-hidden="true">
+          <label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+        </div>
+
         <!-- MESSAGE DE CONFIANCE DYNAMIQUE -->
         <div id="confidence-message" style="background: var(--success-light); border-left: 3px solid var(--success); border-radius: 6px; padding: 12px 16px; margin-bottom: 24px; font-size: 13px; color: var(--success); font-weight: 500; animation: slideDown 0.3s ease;">
           Formulaire simple et sécurisé • Moins de 2 minutes
@@ -1873,8 +1885,21 @@
       updateProgress();
     }
 
+    function showSuccess() {
+      document.getElementById('form-flow').style.display = 'none';
+      document.getElementById('success-flow').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      celebrateSuccess();
+      localStorage.removeItem('vinted_form_backup');
+    }
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
+
+      if (form.site_web.value) {
+        showSuccess();
+        return;
+      }
 
       const t = translations[currentLang];
       const submitError = document.getElementById('submit-error');
@@ -1910,11 +1935,7 @@
 
         await new Promise(r => setTimeout(r, 1200));
 
-        document.getElementById('form-flow').style.display = 'none';
-        document.getElementById('success-flow').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        celebrateSuccess();
-        localStorage.removeItem('vinted_form_backup');
+        showSuccess();
       } catch (error) {
         btnSubmit.classList.remove('loading');
         btnSubmit.disabled = false;
