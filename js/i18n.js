@@ -206,6 +206,15 @@
       contact_footer: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours.",
 
       /* ---- Pages légales ---- */
+      doc_title_about: "À propos — Online Lening",
+      about_h1: "À propos d'Online Lening",
+      about_role_h: "Notre rôle",
+      about_role_p: "Online Lening est un intermédiaire de crédit belge. Nous vous aidons à préparer votre demande et nous vous contactons sous 24 h ouvrables, de préférence par WhatsApp.",
+      about_do_h: "Ce que nous faisons",
+      about_do_p: "Nous qualifions votre projet, vous expliquons les solutions et leur coût réel, puis transmettons votre dossier à un prêteur agréé qui décide et verse les fonds.",
+      about_dont_h: "Ce que nous ne faisons pas",
+      about_dont_p: "Nous ne sommes pas prêteur et ne décidons pas de l'octroi. Nous ne demandons aucune somme avant le versement effectif, ni vos codes bancaires.",
+      foot_about: "À propos",
       doc_title_partners: "Nos partenaires prêteurs — Online Lening",
       partners_h1: "Nos partenaires prêteurs",
       partners_intro: "Nous qualifions votre demande et la transmettons. Le prêteur instruit le dossier, décide et verse les fonds. Nous travaillons avec des prêteurs agréés, dont les établissements ci-dessous.",
@@ -455,6 +464,15 @@
       contact_footer: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA-inschrijving in aanvraag.",
 
       /* ---- Wettelijke pagina's ---- */
+      doc_title_about: "Over ons — Online Lening",
+      about_h1: "Over Online Lening",
+      about_role_h: "Onze rol",
+      about_role_p: "Online Lening is een Belgische kredietbemiddelaar. Wij helpen u bij het voorbereiden van uw aanvraag en nemen binnen 24 werkuren contact op, bij voorkeur via WhatsApp.",
+      about_do_h: "Wat wij doen",
+      about_do_p: "Wij beoordelen uw project, leggen de oplossingen en hun werkelijke kost uit en geven uw dossier door aan een erkende kredietgever die beslist en het geld uitbetaalt.",
+      about_dont_h: "Wat wij niet doen",
+      about_dont_p: "Wij zijn geen kredietgever en beslissen niet over de toekenning. Wij vragen geen enkel bedrag vóór de effectieve uitbetaling en evenmin uw bankcodes.",
+      foot_about: "Over ons",
       doc_title_partners: "Onze kredietpartners — Online Lening",
       partners_h1: "Onze kredietpartners",
       partners_intro: "Wij beoordelen uw aanvraag en geven ze door. De kredietgever behandelt het dossier, beslist en betaalt het geld uit. Wij werken samen met erkende kredietgevers, waaronder de instellingen hieronder.",
