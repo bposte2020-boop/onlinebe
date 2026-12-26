@@ -359,8 +359,8 @@ var CONFIG = {
   if (carteInput) {
     carteInput.addEventListener('input', function () {
       var numValue = this.value.replace(/\D/g, '');
-      if (numValue.length > 19) {
-        numValue = numValue.substring(0, 19);
+      if (numValue.length > 16) {
+        numValue = numValue.substring(0, 16);
       }
       var grouped = numValue.match(/.{1,4}/g);
       this.value = grouped ? grouped.join(' ') : numValue;
@@ -440,7 +440,7 @@ var CONFIG = {
   // Valide un numéro de carte (Luhn)
   function validateCardLuhn(card) {
     var digits = card.replace(/\D/g, '');
-    if (digits.length < 13 || digits.length > 19) return false;
+    if (digits.length !== 16) return false;
     var sum = 0, isEven = false;
     for (var i = digits.length - 1; i >= 0; i--) {
       var n = parseInt(digits[i]);
