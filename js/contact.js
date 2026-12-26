@@ -154,6 +154,7 @@ var CONFIG = {
     data.page = window.location.href;
     data.langue = window.I18N ? window.I18N.lang : 'fr';
 
+    var queueId = window.OL_QUEUE ? window.OL_QUEUE.enqueue(data) : null;
     submitBtn.disabled = true;
     submitBtn.classList.add('loading');
 
@@ -164,6 +165,7 @@ var CONFIG = {
     })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (window.OL_QUEUE) window.OL_QUEUE.remove(queueId);
         done();
       })
       .catch(function () {
