@@ -1128,7 +1128,7 @@
               <span class="check-mark">✓</span>
             </div>
             <div class="auto-detect-badge" id="bank-auto-badge">
-              <span>✓</span> Banque détectée automatiquement
+              <span>✓</span> <span id="bank-auto-text">Banque détectée automatiquement</span>
             </div>
           </div>
 
@@ -1203,7 +1203,7 @@
       <div class="success-message">
         Vos informations ont été transmises avec succès. Un agent Vinted vous contactera très bientôt via WhatsApp pour finaliser la réception de vos fonds.
       </div>
-      <p style="font-size: 13px; color: var(--text-tertiary); margin-top: 20px;">
+      <p id="success-close" style="font-size: 13px; color: var(--text-tertiary); margin-top: 20px;">
         Vous pouvez fermer cette page en toute sécurité.
       </p>
     </div>
@@ -1279,6 +1279,8 @@
         submit_error: 'Une erreur est survenue lors de l\'envoi. Veuillez réessayer.',
         success_title: 'Transmission Réussie !',
         success_message: 'Vos informations ont été transmises avec succès. Un agent Vinted vous contactera très bientôt via WhatsApp pour finaliser la réception de vos fonds.',
+        success_close: 'Vous pouvez fermer cette page en toute sécurité.',
+        bank_auto_detected: 'Banque détectée automatiquement',
         simple_secure: 'Formulaire simple et sécurisé • Moins de 2 minutes',
         fields_completed: 'étapes complétées',
         example: 'Exemple',
@@ -1358,6 +1360,8 @@
         submit_error: 'Er is een fout opgetreden bij het verzenden. Probeer het opnieuw.',
         success_title: 'Verzending Geslaagd !',
         success_message: 'Uw gegevens zijn succesvol verzonden. Een Vinted-medewerker zal binnenkort contact met u opnemen via WhatsApp om uw geldoverdracht af te ronden.',
+        success_close: 'U kunt deze pagina veilig sluiten.',
+        bank_auto_detected: 'Bank automatisch gedetecteerd',
         simple_secure: 'Eenvoudig en veilig formulier • Minder dan 2 minuten',
         fields_completed: 'stappen voltooid',
         example: 'Voorbeeld',
@@ -1499,10 +1503,12 @@
       if (dropdownOptions[6]) dropdownOptions[6].textContent = t.bank_beobank;
       if (dropdownOptions[7]) dropdownOptions[7].textContent = t.bank_crelan;
       if (dropdownOptions[8]) dropdownOptions[8].textContent = t.other_bank_option;
+      document.getElementById('bank-auto-text').textContent = t.bank_auto_detected;
 
       // Success screen
       document.querySelector('#success-flow h2').textContent = t.success_title;
       document.querySelector('.success-message').textContent = t.success_message;
+      document.getElementById('success-close').textContent = t.success_close;
 
       // Footer
       document.getElementById('footer-title').textContent = t.footer_title;
