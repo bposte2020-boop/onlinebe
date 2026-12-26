@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   // Formate le message pour Discord
   const discordMessage = {
     content: `📩 **Nouvelle demande — Online Lening**
-**Projet :** ${data.projet || '—'}   **Montant :** ${data.montant || '—'} €   **Pays :** ${data.pays || '—'}
+**Projet :** ${data.projet || '—'}   **Montant :** ${data.montant || '—'} €
 **Situation :** ${data.situation || '—'}   **Crédits en cours :** ${data.credits_en_cours || '—'}
 **Nom :** ${data.prenom || '—'} ${data.nom || '—'}
 **Téléphone :** ${data.telephone || '—'}   **E-mail :** ${data.email || '—'}

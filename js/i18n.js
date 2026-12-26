@@ -17,7 +17,7 @@
     fr: {
       /* ---- Métadonnées ---- */
       doc_title_home: "Online Lening — Votre crédit avec un vrai conseiller",
-      doc_desc_home: "Online Lening, intermédiaire de crédit en Belgique et en France. Un conseiller vous rappelle et vous accompagne jusqu'à la signature avec un prêteur agréé.",
+      doc_desc_home: "Online Lening, intermédiaire de crédit en Belgique. Un conseiller vous rappelle et vous accompagne jusqu'à la signature avec un prêteur agréé.",
       doc_title_contact: "Être contacté par un conseiller — Online Lening",
       doc_desc_contact: "Faites votre demande en 3 étapes. Un conseiller Online Lening vous rappelle, sans engagement.",
 
@@ -31,7 +31,7 @@
       btn_contacted: "Remplir le formulaire",
 
       /* ---- Hero ---- */
-      badge: "Intermédiaire de crédit · Belgique &amp; France",
+      badge: "Intermédiaire de crédit · Belgique",
       hero_pre: "Votre",
       hero_rot1: "voiture",
       hero_rot2: "rénovation",
@@ -55,10 +55,10 @@
       chip_done: "Dossier transmis au prêteur",
 
       /* ---- Bande de confiance ---- */
-      trust1: "Belgique · France",
+      trust1: "Belgique",
       trust2: "Français · Nederlands",
       trust3: "Inscription FSMA en cours",
-      trust4: "Immatriculation ORIAS en cours",
+      trust4: "Sans engagement",
       trust5: "Prêteurs partenaires agréés",
 
       /* ---- Fonctionnement ---- */
@@ -107,7 +107,7 @@
       faq3_q: "Comment Online Lening est-il rémunéré ?",
       faq3_a: "Online Lening est rémunéré par une commission versée par le prêteur partenaire lorsque le crédit est conclu. Cette commission ne modifie pas le coût de votre crédit, et aucune somme ne vous est jamais demandée avant le versement effectif des fonds.",
       faq4_q: "Online Lening est-il agréé ?",
-      faq4_a: "En Belgique : inscription à la FSMA en cours. En France : immatriculation à l'ORIAS en cours. Les prêteurs partenaires agréés vous sont communiqués lors de l'étude de votre dossier.",
+      faq4_a: "En Belgique : inscription à la FSMA en cours. Les prêteurs partenaires agréés vous sont communiqués lors de l'étude de votre dossier.",
 
       /* ---- CTA ---- */
       cta_h2: "Parlons de votre projet.",
@@ -120,8 +120,8 @@
       foot_complaints: "Plaintes et médiation",
       foot_contact: "Contact : contact@online-lening-be.com",
       foot_be: "Belgique : Attention, emprunter de l'argent coûte aussi de l'argent.",
-      foot_fr: "France : Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.",
-      foot_legal_p: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Coordonnées légales complètes (dénomination, adresse, n° BCE / SIREN) et inscriptions FSMA (Belgique) / ORIAS (France) en cours d'attribution. © <span data-year>2026</span> Online Lening.",
+      foot_fr: "",
+      foot_legal_p: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Coordonnées légales complètes (dénomination, adresse, n° BCE) et inscription FSMA en cours d'attribution. © <span data-year>2026</span> Online Lening.",
 
       /* ---- Page contact : colonne de gauche ---- */
       back_home: "← Retour à l'accueil",
@@ -204,7 +204,7 @@
       success_p3: "Gardez votre téléphone à portée de main et n'hésitez pas à répondre à nos appels.",
       success_note: "🔒 Nous ne vous demanderons jamais de paiement avant le versement des fonds, ni vos codes bancaires.",
       success_btn: "Retour à l'accueil",
-      contact_footer: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscriptions FSMA et ORIAS en cours.<br>France : Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.",
+      contact_footer: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours.",
 
       /* ---- Messages du formulaire (JS) ---- */
       err_fill: "Merci de remplir tous les champs correctement.",
@@ -215,7 +215,7 @@
     nl: {
       /* ---- Metadata ---- */
       doc_title_home: "Online Lening — Uw krediet met een echte adviseur",
-      doc_desc_home: "Online Lening, kredietbemiddelaar in België en Frankrijk. Een adviseur belt u terug en begeleidt u tot de ondertekening bij een erkende kredietgever.",
+      doc_desc_home: "Online Lening, kredietbemiddelaar in België. Een adviseur belt u terug en begeleidt u tot de ondertekening bij een erkende kredietgever.",
       doc_title_contact: "Word gebeld door een adviseur — Online Lening",
       doc_desc_contact: "Doe uw aanvraag in 4 stappen. Een adviseur van Online Lening belt u terug, vrijblijvend.",
 
@@ -229,7 +229,7 @@
       btn_contacted: "Formulier invullen",
 
       /* ---- Hero ---- */
-      badge: "Kredietbemiddelaar · België &amp; Frankrijk",
+      badge: "Kredietbemiddelaar · België",
       hero_pre: "Uw",
       hero_rot1: "auto",
       hero_rot2: "renovatie",
@@ -253,10 +253,10 @@
       chip_done: "Dossier doorgestuurd naar de kredietgever",
 
       /* ---- Vertrouwensbalk ---- */
-      trust1: "België · Frankrijk",
+      trust1: "België",
       trust2: "Frans · Nederlands",
       trust3: "FSMA-inschrijving in aanvraag",
-      trust4: "ORIAS-inschrijving in aanvraag",
+      trust4: "Vrijblijvend",
       trust5: "Erkende kredietpartners",
 
       /* ---- Hoe het werkt ---- */
@@ -305,7 +305,7 @@
       faq3_q: "Hoe wordt Online Lening vergoed?",
       faq3_a: "Online Lening wordt vergoed via een commissie die de kredietpartner betaalt wanneer het krediet wordt afgesloten. Deze commissie verandert de kostprijs van uw krediet niet, en er wordt u nooit een bedrag gevraagd vóór de effectieve uitbetaling van het geld.",
       faq4_q: "Is Online Lening erkend?",
-      faq4_a: "In België: FSMA-inschrijving in aanvraag. In Frankrijk: ORIAS-inschrijving in aanvraag. De erkende kredietpartners worden u meegedeeld bij de behandeling van uw dossier.",
+      faq4_a: "In België: FSMA-inschrijving in aanvraag. De erkende kredietpartners worden u meegedeeld bij de behandeling van uw dossier.",
 
       /* ---- CTA ---- */
       cta_h2: "Laten we het over uw project hebben.",
@@ -318,8 +318,8 @@
       foot_complaints: "Klachten en bemiddeling",
       foot_contact: "Contact: contact@online-lening-be.com",
       foot_be: "België: Let op, geld lenen kost ook geld.",
-      foot_fr: "Frankrijk: Een krediet verbindt u en moet worden terugbetaald. Ga na of u in staat bent terug te betalen voordat u zich verbindt.",
-      foot_legal_p: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. Volledige wettelijke gegevens (benaming, adres, KBO- / SIREN-nummer) en FSMA- (België) / ORIAS- (Frankrijk) inschrijvingen in aanvraag. © <span data-year>2026</span> Online Lening.",
+      foot_fr: "",
+      foot_legal_p: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. Volledige wettelijke gegevens (benaming, adres, KBO-nummer) en FSMA-inschrijving in aanvraag. © <span data-year>2026</span> Online Lening.",
 
       /* ---- Contactpagina: linkerkolom ---- */
       back_home: "← Terug naar home",
@@ -402,7 +402,7 @@
       success_p3: "Zorg dat uw telefoon bereikbaar is en aarzel niet om onze oproepen aan te nemen.",
       success_note: "🔒 Wij vragen u nooit een betaling vóór de uitbetaling van het geld, en evenmin uw bankcodes.",
       success_btn: "Terug naar home",
-      contact_footer: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA- en ORIAS-inschrijvingen in aanvraag.<br>Frankrijk: Een krediet verbindt u en moet worden terugbetaald. Ga na of u in staat bent terug te betalen voordat u zich verbindt.",
+      contact_footer: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA-inschrijving in aanvraag.",
 
       /* ---- Meldingen van het formulier (JS) ---- */
       err_fill: "Vul alle velden correct in.",
