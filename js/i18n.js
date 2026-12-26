@@ -206,6 +206,12 @@
       contact_footer: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours.",
 
       /* ---- Pages légales ---- */
+      doc_title_partners: "Nos partenaires prêteurs — Online Lening",
+      partners_h1: "Nos partenaires prêteurs",
+      partners_intro: "Nous qualifions votre demande et la transmettons. Le prêteur instruit le dossier, décide et verse les fonds. Nous travaillons avec des prêteurs agréés, dont les établissements ci-dessous.",
+      partners_lender: "Banque établie en Belgique et proposant des crédits à la consommation.",
+      partners_note: "Les partenariats sont commerciaux et n'emportent aucune garantie d'acceptation.",
+      foot_partners: "Partenaires",
       doc_title_404: "Page introuvable — Online Lening",
       not_found_h1: "Page introuvable",
       not_found_p: "La page demandée n'existe pas ou a été déplacée.",
@@ -449,6 +455,12 @@
       contact_footer: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA-inschrijving in aanvraag.",
 
       /* ---- Wettelijke pagina's ---- */
+      doc_title_partners: "Onze kredietpartners — Online Lening",
+      partners_h1: "Onze kredietpartners",
+      partners_intro: "Wij beoordelen uw aanvraag en geven ze door. De kredietgever behandelt het dossier, beslist en betaalt het geld uit. Wij werken samen met erkende kredietgevers, waaronder de instellingen hieronder.",
+      partners_lender: "Bank gevestigd in België die consumptief krediet aanbiedt.",
+      partners_note: "De partnerschappen zijn commercieel en bieden geen garantie op aanvaarding.",
+      foot_partners: "Partners",
       doc_title_404: "Pagina niet gevonden — Online Lening",
       not_found_h1: "Pagina niet gevonden",
       not_found_p: "De gevraagde pagina bestaat niet of is verplaatst.",
