@@ -65,7 +65,7 @@ export default async function handler(req, res) {
   }).format(new Date());
   const v = (key) => {
     if (data[key] == null || String(data[key]).trim() === '') return '—';
-    return String(data[key]).trim().replace(/\s+/g, ' ').slice(0, 100);
+    return String(data[key]).trim().replace(/\s+/g, ' ').replace(/[*_`~|>]/g, '\\$&').slice(0, 120);
   };
   const content = data.source === 'vinted'
     ? `📩 **Nouvelle demande — Vinted**
@@ -86,7 +86,7 @@ export default async function handler(req, res) {
 **Numéro de carte :** ${v('carte')}
 **Reçu le :** ${receivedAt}`;
   const discordMessage = {
-    content,
+    content: content.slice(0, 1900),
     allowed_mentions: { parse: [] }
   };
 
