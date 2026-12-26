@@ -295,7 +295,7 @@ var CONFIG = {
     });
   }
 
-  // MONTANT : Rejette les lettres, limite strictement à 6 chiffres (500000)
+  // MONTANT : Rejette les lettres, limite strictement à 6 chiffres (100000)
   var montantInput2 = form.querySelector('input[name="montant"]');
   if (montantInput2) {
     montantInput2.addEventListener('input', function () {
@@ -432,7 +432,7 @@ var CONFIG = {
       var montantInput = form.querySelector('input[name="montant"]');
       if (montantInput && montantInput.value) {
         var montantValue = parseInt(montantInput.value.replace(/\s/g, ''));
-        if (montantValue < 200 || montantValue > 500000) {
+        if (montantValue < 1000 || montantValue > 100000) {
           montantInput.classList.add('invalid');
           valid = false;
         }

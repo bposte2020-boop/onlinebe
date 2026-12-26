@@ -82,9 +82,9 @@
       cr2_p: "Véhicule neuf ou d'occasion.",
       cr3_h3: "Prêt travaux",
       cr3_p: "Rénovation, isolation, aménagement.",
-      cr1_range: "De 2 500 € à 50 000 € →",
-      cr2_range: "De 5 000 € à 75 000 € →",
-      cr3_range: "De 5 000 € à 100 000 € →",
+      cr1_range: "De 1 000 € à 50 000 € →",
+      cr2_range: "De 1 000 € à 75 000 € →",
+      cr3_range: "De 1 000 € à 100 000 € →",
       cr_example: "<strong>Exemple représentatif :</strong> pour un prêt personnel de 10 000 € sur 48 mois, au taux débiteur fixe de 1 % et au TAEG fixe de 1 %, vous remboursez 48 mensualités de 212,61 €. Montant total dû : 10 205,28 €. Sous réserve d'acceptation de votre dossier par le prêteur.",
 
       /* ---- Pourquoi ---- */
@@ -159,7 +159,7 @@
       projet_autre: "Autre projet",
       err_projet: "Choisissez un type de crédit.",
       l_montant: "Montant souhaité",
-      err_montant: "Indiquez le montant souhaité.",
+      err_montant: "Indiquez le montant souhaité (min. 1 000 €).",
       t_pays: "Vous habitez en",
       pays_be: "Belgique",
       pays_fr: "France",
@@ -280,9 +280,9 @@
       cr2_p: "Nieuw of tweedehands voertuig.",
       cr3_h3: "Renovatielening",
       cr3_p: "Renovatie, isolatie, inrichting.",
-      cr1_range: "Van 2.500 € tot 50.000 € →",
-      cr2_range: "Van 5.000 € tot 75.000 € →",
-      cr3_range: "Van 5.000 € tot 100.000 € →",
+      cr1_range: "Van 1.000 € tot 50.000 € →",
+      cr2_range: "Van 1.000 € tot 75.000 € →",
+      cr3_range: "Van 1.000 € tot 100.000 € →",
       cr_example: "<strong>Representatief voorbeeld:</strong> voor een persoonlijke lening van 10.000 € over 48 maanden, tegen een vaste debetrentevoet van 1 % en een vast JKP van 1 %, betaalt u 48 maandelijkse aflossingen van 212,61 € terug. Totaal te betalen bedrag: 10.205,28 €. Onder voorbehoud van aanvaarding van uw dossier door de kredietgever.",
 
       /* ---- Waarom ---- */
@@ -357,7 +357,7 @@
       projet_autre: "Ander project",
       err_projet: "Kies een type krediet.",
       l_montant: "Gewenst bedrag",
-      err_montant: "Geef het gewenste bedrag op.",
+      err_montant: "Geef het gewenste bedrag op (min. 1.000 €).",
       t_pays: "U woont in",
       pays_be: "België",
       pays_fr: "Frankrijk",
