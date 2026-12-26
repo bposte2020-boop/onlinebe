@@ -6,7 +6,12 @@ window.SITE = {
 };
 
 (function () {
-  document.querySelectorAll('[data-address]').forEach(function (element) {
-    element.textContent = window.SITE.street + ', ' + window.SITE.zip + ' ' + window.SITE.city;
-  });
+  function hydrateAddresses() {
+    document.querySelectorAll('[data-address]').forEach(function (element) {
+      element.textContent = window.SITE.street + ', ' + window.SITE.zip + ' ' + window.SITE.city;
+    });
+  }
+
+  hydrateAddresses();
+  document.addEventListener('i18n:change', hydrateAddresses);
 })();
