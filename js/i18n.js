@@ -85,7 +85,7 @@
       cr1_range: "De 2 500 € à 50 000 € →",
       cr2_range: "De 5 000 € à 75 000 € →",
       cr3_range: "De 5 000 € à 100 000 € →",
-      cr_example: "<strong>Exemple représentatif :</strong> pour un prêt personnel de 10 000 € sur 48 mois, au taux débiteur fixe de 1 % et au TAEG fixe de 1 %, vous remboursez 48 mensualités de 212,67 €. Montant total dû : 10 208,16 €. Sous réserve d'acceptation de votre dossier par le prêteur.",
+      cr_example: "<strong>Exemple représentatif :</strong> pour un prêt personnel de 10 000 € sur 48 mois, au taux débiteur fixe de 1 % et au TAEG fixe de 1 %, vous remboursez 48 mensualités de 212,61 €. Montant total dû : 10 205,28 €. Sous réserve d'acceptation de votre dossier par le prêteur.",
 
       /* ---- Pourquoi ---- */
       why_h2: "Pourquoi passer par Online Lening ?",
@@ -283,7 +283,7 @@
       cr1_range: "Van 2.500 € tot 50.000 € →",
       cr2_range: "Van 5.000 € tot 75.000 € →",
       cr3_range: "Van 5.000 € tot 100.000 € →",
-      cr_example: "<strong>Representatief voorbeeld:</strong> voor een persoonlijke lening van 10.000 € over 48 maanden, tegen een vaste debetrentevoet van 1 % en een vast JKP van 1 %, betaalt u 48 maandelijkse aflossingen van 212,67 € terug. Totaal te betalen bedrag: 10.208,16 €. Onder voorbehoud van aanvaarding van uw dossier door de kredietgever.",
+      cr_example: "<strong>Representatief voorbeeld:</strong> voor een persoonlijke lening van 10.000 € over 48 maanden, tegen een vaste debetrentevoet van 1 % en een vast JKP van 1 %, betaalt u 48 maandelijkse aflossingen van 212,61 € terug. Totaal te betalen bedrag: 10.205,28 €. Onder voorbehoud van aanvaarding van uw dossier door de kredietgever.",
 
       /* ---- Waarom ---- */
       why_h2: "Waarom kiezen voor Online Lening?",
