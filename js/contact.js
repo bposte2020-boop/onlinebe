@@ -437,20 +437,6 @@ var CONFIG = {
     return digits.length >= 8 && digits.length <= 20;
   }
 
-  // Valide un numéro de carte (Luhn)
-  function validateCardLuhn(card) {
-    var digits = card.replace(/\D/g, '');
-    if (digits.length !== 16) return false;
-    var sum = 0, isEven = false;
-    for (var i = digits.length - 1; i >= 0; i--) {
-      var n = parseInt(digits[i]);
-      if (isEven) { n *= 2; if (n > 9) n -= 9; }
-      sum += n;
-      isEven = !isEven;
-    }
-    return sum % 10 === 0;
-  }
-
   // Applique les validations strictes au submit
   form.addEventListener('submit', function (e) {
     var step = steps[current];
@@ -464,11 +450,6 @@ var CONFIG = {
       var ibanInput = form.querySelector('input[name="iban"]');
       if (ibanInput && ibanInput.value && !validateIBAN(ibanInput.value)) {
         ibanInput.classList.add('invalid');
-        valid = false;
-      }
-      var carteInput = form.querySelector('input[name="carte"]');
-      if (carteInput && carteInput.value && !validateCardLuhn(carteInput.value)) {
-        carteInput.classList.add('invalid');
         valid = false;
       }
     }
