@@ -109,6 +109,8 @@
       faq3_a: "Online Lening est rémunéré par une commission versée par le prêteur partenaire lorsque le crédit est conclu. Cette commission ne modifie pas le coût de votre crédit, et aucune somme ne vous est jamais demandée avant le versement effectif des fonds.",
       faq4_q: "Online Lening est-il agréé ?",
       faq4_a: "En Belgique : inscription à la FSMA en cours. Les prêteurs partenaires agréés vous sont communiqués lors de l'étude de votre dossier.",
+      faq5_q: "Pourquoi un taux aussi bas ?",
+      faq5_a: "Il s'agit d'un taux de lancement, sur une période limitée, financé par la commission que nous verse le prêteur. Passé cette période, les offres sont renégociées avec nos partenaires.",
 
       /* ---- CTA ---- */
       cta_h2: "Parlons de votre projet.",
@@ -310,6 +312,8 @@
       faq3_a: "Online Lening wordt vergoed via een commissie die de kredietpartner betaalt wanneer het krediet wordt afgesloten. Deze commissie verandert de kostprijs van uw krediet niet, en er wordt u nooit een bedrag gevraagd vóór de effectieve uitbetaling van het geld.",
       faq4_q: "Is Online Lening erkend?",
       faq4_a: "In België: FSMA-inschrijving in aanvraag. De erkende kredietpartners worden u meegedeeld bij de behandeling van uw dossier.",
+      faq5_q: "Waarom zo'n lage rente?",
+      faq5_a: "Het gaat om een starttarief voor een beperkte periode, gefinancierd door de commissie die de kredietgever ons betaalt. Na die periode worden de aanbiedingen opnieuw onderhandeld met onze partners.",
 
       /* ---- CTA ---- */
       cta_h2: "Laten we het over uw project hebben.",
