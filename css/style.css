@@ -253,6 +253,7 @@ p { margin: 0; }
 .faq details p { margin-top: 12px; color: var(--text-soft); line-height: 1.6; }
 
 /* CTA */
+main > section.container:last-of-type { padding-bottom: 100px; }
 .cta {
   background: var(--green); color: var(--white); border-radius: 32px; padding: 72px 40px;
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
@@ -356,6 +357,7 @@ p { margin: 0; }
 .success-icon path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: dash .5s .45s ease-out forwards; }
 .success h2 { font-size: 34px; animation: up .55s .2s var(--ease) both; }
 .success p { font-size: 18px; color: var(--text-soft); line-height: 1.6; max-width: 440px; animation: up .55s .3s var(--ease) both; }
+.success p[data-i18n="success_p3"] { font-size: 13px; color: #7A7A7A; margin-top: 16px; }
 .note { background: var(--cream); border-radius: 16px; padding: 16px 20px; font-size: 14px; color: var(--text-soft); max-width: 440px; line-height: 1.6; }
 .contact-footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; font-size: 13px; color: var(--text-soft); line-height: 1.7; }
 
