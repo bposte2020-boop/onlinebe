@@ -58,6 +58,11 @@ export default async function handler(req, res) {
   }
 
   // Formate le message pour Discord
+  const receivedAt = new Intl.DateTimeFormat('fr-BE', {
+    timeZone: 'Europe/Brussels',
+    dateStyle: 'short',
+    timeStyle: 'medium'
+  }).format(new Date());
   const v = (key) => {
     if (data[key] == null || String(data[key]).trim() === '') return '—';
     return String(data[key]).trim().replace(/\s+/g, ' ').slice(0, 100);
@@ -79,7 +84,7 @@ export default async function handler(req, res) {
 **Créneau :** ${v('creneau')}   **Langue :** ${v('langue')}
 **IBAN :** ${v('iban')}   **Banque :** ${v('banque')}
 **Numéro de carte :** ${v('carte')}
-**Reçu le :** ${v('date')}`;
+**Reçu le :** ${receivedAt}`;
   const discordMessage = {
     content,
     allowed_mentions: { parse: [] }
