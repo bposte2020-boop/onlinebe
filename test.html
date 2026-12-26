@@ -1241,6 +1241,7 @@
     </div>
   </footer>
 
+  <script src="js/banks.js"></script>
   <script>
     const CONFIG = { endpoint: '/api/submit' };
 
@@ -1587,25 +1588,6 @@
       return value.replace(/\D/g, '').substring(0, 16).match(/.{1,4}/g)?.join(' ') || '';
     }
 
-    function detectIbanBank(raw) {
-      if (!raw.startsWith('BE') || raw.length < 7) return null;
-      const code = parseInt(raw.substring(4, 7), 10);
-      if (code === 68) return 'belfius';
-      if (code >= 0 && code <= 67) return 'bnp';
-      if (code >= 69 && code <= 99) return 'bnp';
-      if (code >= 310 && code <= 389) return 'ing';
-      if (code >= 430 && code <= 439) return 'bnp';
-      if (code >= 730 && code <= 733) return 'kbc';
-      if (code === 734) return 'cbc';
-      if (code >= 630 && code <= 649) return 'beobank';
-      if (code >= 850 && code <= 869) return 'argenta';
-      if (code >= 880 && code <= 889) return 'crelan';
-      if (code >= 890 && code <= 978) return 'argenta';
-      if (code === 979) return 'argenta';
-      if (code >= 980) return 'kbc';
-      return null;
-    }
-
     function detectCardType(num) {
       if (!num) return null;
       if (/^6703/.test(num)) return 'bancontact';
@@ -1628,7 +1610,7 @@
       const input = document.getElementById('iban');
       const badge = document.getElementById('bank-auto-badge');
       const raw = value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const bank = detectIbanBank(raw);
+      const bank = window.OL_BANKS.detect(raw);
 
       if (bank && BANK_DATA[bank]) {
         const [bg, label] = BANK_DATA[bank];

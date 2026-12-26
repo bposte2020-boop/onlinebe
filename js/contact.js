@@ -214,48 +214,19 @@ var CONFIG = {
   }
 
   // ============ Détection automatique de la banque par IBAN ============
-  function detectIbanBank(raw) {
-    if (!raw.startsWith('BE') || raw.length < 7) return null;
-    var code = parseInt(raw.substring(4, 7), 10);
-
-    // Belfius
-    if (code === 68) return 'Belfius';
-
-    // BNP Paribas Fortis
-    if (code >= 0 && code <= 67) return 'BNP Paribas Fortis';
-    if (code >= 430 && code <= 439) return 'BNP Paribas Fortis';
-
-    // KBC
-    if (code >= 210 && code <= 219) return 'KBC';
-    if (code >= 730 && code <= 734) return 'KBC';
-
-    // ING
-    if (code >= 310 && code <= 389) return 'ING';
-
-    // Argenta
-    if (code >= 69 && code <= 99) return 'Argenta';
-    if (code >= 100 && code <= 199) return 'Argenta';
-    if (code >= 400 && code <= 429) return 'Argenta';
-    if (code >= 550 && code <= 599) return 'Argenta';
-    if (code >= 850 && code <= 869) return 'Argenta';
-    if (code >= 890 && code <= 999) return 'Argenta';
-
-    // Crelan
-    if (code >= 440 && code <= 499) return 'Crelan';
-    if (code >= 880 && code <= 889) return 'Crelan';
-
-    // Triodos Bank
-    if (code >= 500 && code <= 549) return 'Triodos';
-    if (code >= 700 && code <= 729) return 'Triodos';
-
-    // Beobank
-    if (code >= 630 && code <= 649) return 'Beobank';
-
-    // Deutsche Bank
-    if (code >= 740 && code <= 749) return 'Deutsche Bank';
-
-    return 'Autre';
-  }
+  var BANK_TO_SELECT = {
+    belfius: 'Belfius',
+    bnp: 'BNP Paribas Fortis',
+    kbc: 'KBC',
+    cbc: 'KBC',
+    ing: 'ING',
+    argenta: 'Argenta',
+    beobank: 'Beobank',
+    crelan: 'Crelan',
+    triodos: 'Triodos Bank',
+    deutsche: 'Deutsche Bank',
+    autre: 'Autre'
+  };
 
   var ibanInput = form.querySelector('input[name="iban"]');
   var banqueSelect = form.querySelector('select[name="banque"]');
@@ -264,7 +235,7 @@ var CONFIG = {
     ibanInput.addEventListener('input', function () {
       var iban = this.value.replace(/\s/g, '').toUpperCase();
       if (iban.length >= 7) {
-        var bank = detectIbanBank(iban);
+        var bank = BANK_TO_SELECT[window.OL_BANKS.detect(iban)];
         if (bank && banqueSelect.dataset.userSelected !== 'true') {
           var option = Array.from(banqueSelect.options).find(function (opt) {
             return opt.value === bank;
