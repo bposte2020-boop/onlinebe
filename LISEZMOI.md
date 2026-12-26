@@ -61,6 +61,12 @@ Pour la redondance sur Vercel, définissez aussi `DISCORD_WEBHOOK_URL_2` avec le
 
 Tant que `CONFIG.endpoint` est vide, le site reste en **mode test** (rien n'est envoyé).
 
+## Exploitation
+
+- Surveillance d'uptime externe sur `https://online-lening-be.com/` (chemin `/`).
+- Rapport DMARC : `rua=mailto:dmarc@online-lening-be.com`.
+- Maintenir la politique DMARC `p=quarantine`.
+
 ⚠️ Ne mettez **jamais** l'URL du webhook Discord directement dans `contact.js` : elle serait visible par tous les visiteurs. Elle ne vit que dans le secret du Worker.
 
 ℹ️ Vous recevez plutôt les demandes par e-mail ? Le relais peut être adapté pour cela — demandez-le.
