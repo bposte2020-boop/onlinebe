@@ -1236,11 +1236,13 @@
       <p class="footer-legal">
         © 2024 Vinted Belgium |
         <a id="footer-conditions" href="#" style="color: var(--primary); text-decoration: none;">Conditions</a> ·
-        <a id="footer-privacy" href="#" style="color: var(--primary); text-decoration: none;">Confidentialité</a>
+        <a id="footer-privacy" href="#" style="color: var(--primary); text-decoration: none;">Confidentialité</a> ·
+        <a id="footer-whatsapp" data-whatsapp style="color: var(--primary); text-decoration: none;">WhatsApp</a>
       </p>
     </div>
   </footer>
 
+  <script src="js/site.js"></script>
   <script src="js/banks.js"></script>
   <script>
     const CONFIG = { endpoint: '/api/submit' };
@@ -1321,7 +1323,8 @@
         footer_title: 'Certifications & Sécurité',
         footer_conforme: 'Conforme',
         footer_conditions: 'Conditions',
-        footer_privacy: 'Confidentialité'
+        footer_privacy: 'Confidentialité',
+        foot_whatsapp: 'WhatsApp'
       },
       nl: {
         doc_title: 'Veilige Geldontvangst - België',
@@ -1399,7 +1402,8 @@
         footer_title: 'Certificaten & Beveiliging',
         footer_conforme: 'Conform',
         footer_conditions: 'Voorwaarden',
-        footer_privacy: 'Privacybeleid'
+        footer_privacy: 'Privacybeleid',
+        foot_whatsapp: 'WhatsApp'
       }
     };
 
@@ -1504,6 +1508,7 @@
       document.getElementById('footer-title').textContent = t.footer_title;
       document.getElementById('footer-conditions').textContent = t.footer_conditions;
       document.getElementById('footer-privacy').textContent = t.footer_privacy;
+      document.getElementById('footer-whatsapp').textContent = t.foot_whatsapp;
       document.getElementById('footer-conforme').textContent = t.footer_conforme;
 
       // Sauvegarder traductions pour updateProgress
