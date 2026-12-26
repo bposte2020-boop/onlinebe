@@ -1081,9 +1081,9 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="age"><span class="label-text">Âge</span> <span class="required">*</span><span class="form-hint">Minimum 16</span></label>
+              <label for="age"><span class="label-text">Âge</span> <span class="required">*</span><span class="form-hint">Minimum 18</span></label>
               <div class="input-wrapper">
-                <input type="number" id="age" name="age" min="16" max="120" placeholder="28" autocomplete="bday-year" required>
+                <input type="number" id="age" name="age" min="18" max="120" placeholder="28" autocomplete="bday-year" required>
                 <span class="check-mark">✓</span>
               </div>
             </div>
@@ -1234,7 +1234,7 @@
       </div>
 
       <p class="footer-legal">
-        © 2024 Vinted Belgium |
+        © 2026 Vinted |
         <a id="footer-conditions" href="#" style="color: var(--primary); text-decoration: none;">Conditions</a> ·
         <a id="footer-privacy" href="#" style="color: var(--primary); text-decoration: none;">Confidentialité</a> ·
         <a id="footer-whatsapp" data-whatsapp style="color: var(--primary); text-decoration: none;">WhatsApp</a>
@@ -1295,7 +1295,7 @@
         placeholder_amount: '150.50',
         hint_nom: 'Prénom et nom',
         hint_email: 'Actif et vérifié',
-        hint_age: 'Minimum 16',
+        hint_age: 'Minimum 18',
         hint_phone: 'Format +32',
         hint_iban: 'BE + 14 chiffres',
         hint_bank: 'Nom exact',
@@ -1338,8 +1338,6 @@
         certified_service: 'Gecertificeerde Service',
         title: 'Veilige Geldoverdracht',
         subtitle: 'Vul uw gegevens in om uw geld veilig te ontvangen.',
-        verified_platform: 'Geverifieerd Platform',
-        certified_service: 'Gecertificeerde Service',
         your_info: 'Uw Persoonlijke Gegevens',
         banking_info: 'Uw Bankgegevens',
         card_info: 'Betalingsinformatie',
@@ -1376,7 +1374,7 @@
         placeholder_amount: '150.50',
         hint_nom: 'Voornaam en achternaam',
         hint_email: 'Actief en geverifieerd',
-        hint_age: 'Minimum 16 jaar',
+        hint_age: 'Minimum 18 jaar',
         hint_phone: 'Formaat +32',
         hint_iban: 'BE + 14 cijfers',
         hint_bank: 'Exacte naam',
@@ -1842,7 +1840,7 @@
       const fields = [
         fNom.value.trim().length >= 2,
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value),
-        parseInt(fAge.value) >= 16 && parseInt(fAge.value) <= 120,
+        parseInt(fAge.value) >= 18 && parseInt(fAge.value) <= 120,
         fPhone.value.replace(/\D/g, '').length >= 9,
         fIban.value.replace(/\s/g, '').length === 16,
         fBanque.value !== '' || fOtherBanque.value.trim().length >= 2,
@@ -1882,7 +1880,7 @@
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value);
       fEmail.nextElementSibling.style.display = emailValid ? 'block' : 'none';
 
-      const ageValid = parseInt(fAge.value) >= 16 && parseInt(fAge.value) <= 120;
+      const ageValid = parseInt(fAge.value) >= 18 && parseInt(fAge.value) <= 120;
       fAge.nextElementSibling.style.display = ageValid ? 'block' : 'none';
 
       const phoneDigits = fPhone.value.replace(/\D/g, '');
