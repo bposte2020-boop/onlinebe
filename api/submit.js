@@ -1,9 +1,20 @@
 // Vercel Serverless Function - reçoit les demandes du formulaire et les envoie à Discord
 
+const ALLOWED_ORIGINS = new Set([
+  'https://online-lening-be.com',
+  'https://www.online-lening-be.com'
+]);
+const VERCEL_PREVIEW_ORIGIN = /^https:\/\/(?:onlinebe|online-lening-be)(?:-[a-z0-9-]+)?\.vercel\.app$/;
+
 export default async function handler(req, res) {
   // Accepte seulement les requêtes POST
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const origin = req.headers.origin;
+  if (!origin || (!ALLOWED_ORIGINS.has(origin) && !VERCEL_PREVIEW_ORIGIN.test(origin))) {
+    return res.status(403).json({ error: 'Origin not allowed' });
   }
 
   const data = req.body;
