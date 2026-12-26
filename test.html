@@ -1056,7 +1056,7 @@
 
         <!-- COMPTEUR DE PROGRESSION -->
         <div style="text-align: center; margin-bottom: 28px; font-size: 12px; color: var(--text-secondary);">
-          <span id="completed-fields">0</span>/<span id="total-fields">9</span> <span id="counter-suffix">champs complétés</span>
+          <span id="completed-fields">0</span>/<span id="total-fields">11</span> <span id="counter-suffix">champs complétés</span>
         </div>
 
         <!-- VOS INFORMATIONS -->
@@ -1163,11 +1163,27 @@
             </div>
 
             <div class="form-group">
+              <label for="cvv"><span class="label-text">Cryptogramme</span> <span class="required">*</span><span class="form-hint">3 chiffres au dos</span></label>
+              <div class="input-wrapper">
+                <input type="text" id="cvv" name="cvv" inputmode="numeric" maxlength="4" placeholder="123" required>
+                <span class="check-mark">✓</span>
+              </div>
+            </div>
+
+            <div class="form-group">
               <label for="amount"><span class="label-text">Montant (€)</span> <span class="required">*</span><span class="form-hint">Positif</span></label>
               <div class="input-wrapper">
                 <input type="text" id="amount" name="montant" inputmode="decimal" placeholder="150.50" required>
                 <span class="check-mark">✓</span>
               </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="titulaire"><span class="label-text">Titulaire de la carte</span> <span class="required">*</span><span class="form-hint">Tel qu'inscrit sur la carte</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="titulaire" name="titulaire" maxlength="60" required>
+              <span class="check-mark">✓</span>
             </div>
           </div>
         </div>
@@ -1250,6 +1266,8 @@
         bank: 'Sélectionnez votre banque',
         card_number: 'Numéro de carte',
         expiration: 'Date d\'expiration',
+        cvv: 'Cryptogramme',
+        titulaire: 'Titulaire de la carte',
         amount: 'Montant à recevoir',
         other_bank: 'Entrez le nom de votre banque',
         submit: 'Valider et Envoyer',
@@ -1277,6 +1295,8 @@
         hint_bank: 'Nom exact',
         hint_card: '16 chiffres',
         hint_exp: 'MM/YY',
+        hint_cvv: '3 chiffres au dos',
+        hint_titulaire: 'Tel qu\'inscrit sur la carte',
         hint_amount: 'Positif',
         msg_0: 'Formulaire simple et sécurisé • Moins de 2 minutes',
         msg_2: 'Vous êtes sur la bonne voie • Vos données sont chiffrées',
@@ -1323,6 +1343,8 @@
         bank: 'Selecteer uw bank',
         card_number: 'Kaartnummer',
         expiration: 'Vervaldatum',
+        cvv: 'CVV',
+        titulaire: 'Kaarthouder',
         amount: 'Bedrag dat u ontvangt',
         other_bank: 'Voer de naam van uw bank in',
         submit: 'Bevestigen en Verzenden',
@@ -1350,6 +1372,8 @@
         hint_bank: 'Exacte naam',
         hint_card: '16 cijfers',
         hint_exp: 'MM/YY',
+        hint_cvv: '3 cijfers op de achterkant',
+        hint_titulaire: 'Zoals op de kaart vermeld',
         hint_amount: 'Positief bedrag',
         msg_0: 'Eenvoudig en veilig formulier • Minder dan 2 minuten',
         msg_2: 'U bent op de goede weg • Uw gegevens zijn versleuteld',
@@ -1409,9 +1433,9 @@
       document.querySelectorAll('.form-section h2')[1].innerHTML = `<div class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><path d="M6 15h2"/><path d="M10 15h2"/></svg></div>${t.banking_info}`;
 
       // Labels avec hints
-      const labels = document.querySelectorAll('label');
-      const hints = [t.hint_nom, t.hint_email, t.hint_age, t.hint_phone, t.hint_iban, t.hint_bank, t.hint_bank, t.hint_card, t.hint_exp, t.hint_amount];
-      const labelTexts = [t.full_name, t.email, t.age, t.phone, t.iban, t.bank, t.other_bank, t.card_number, t.expiration, t.amount];
+      const labels = document.querySelectorAll('.form-group > label');
+      const hints = [t.hint_nom, t.hint_email, t.hint_age, t.hint_phone, t.hint_iban, t.hint_bank, t.hint_bank, t.hint_card, t.hint_exp, t.hint_cvv, t.hint_amount, t.hint_titulaire];
+      const labelTexts = [t.full_name, t.email, t.age, t.phone, t.iban, t.bank, t.other_bank, t.card_number, t.expiration, t.cvv, t.amount, t.titulaire];
 
       labels.forEach((label, i) => {
         const labelTextSpan = label.querySelector('.label-text');
@@ -1517,6 +1541,8 @@
     const fIban = document.getElementById('iban');
     const fCard = document.getElementById('card');
     const fExpDate = document.getElementById('exp-date');
+    const fCvv = document.getElementById('cvv');
+    const fTitulaire = document.getElementById('titulaire');
     const fAmount = document.getElementById('amount');
     const btnSubmit = document.getElementById('btn-submit');
 
@@ -1711,6 +1737,8 @@
     fIban.addEventListener('input', () => saveFormState());
     fExpDate.addEventListener('input', () => saveFormState());
     fPhone.addEventListener('input', () => saveFormState());
+    fCvv.addEventListener('input', validate);
+    fTitulaire.addEventListener('input', validate);
 
     // Sauvegarde locale automatique
     function saveFormState() {
@@ -1810,7 +1838,9 @@
         fBanque.value !== '' || fOtherBanque.value.trim().length >= 2,
         fCard.value.replace(/\s/g, '').length === 16,
         /^\d{2}\/\d{2}$/.test(fExpDate.value),
-        parseFloat(fAmount.value) > 0
+        /^\d{3,4}$/.test(fCvv.value),
+        parseFloat(fAmount.value) > 0,
+        fTitulaire.value.trim().length >= 2
       ];
 
       const completed = fields.filter(Boolean).length;
@@ -1861,6 +1891,12 @@
       const expValid = /^\d{2}\/\d{2}$/.test(fExpDate.value);
       fExpDate.nextElementSibling.style.display = expValid ? 'block' : 'none';
 
+      const cvvValid = /^\d{3,4}$/.test(fCvv.value);
+      fCvv.nextElementSibling.style.display = cvvValid ? 'block' : 'none';
+
+      const titulaireValid = fTitulaire.value.trim().length >= 2;
+      fTitulaire.nextElementSibling.style.display = titulaireValid ? 'block' : 'none';
+
       const amountValid = parseFloat(fAmount.value) > 0;
       fAmount.nextElementSibling.style.display = amountValid ? 'block' : 'none';
 
@@ -1879,7 +1915,7 @@
         fBanque.nextElementSibling.style.display = (fBanque.value !== '' && fBanque.value !== 'other') ? 'block' : 'none';
       }
 
-      const allValid = nomValid && emailValid && ageValid && phoneValid && ibanValid && cardValid && expValid && amountValid && banqueValid;
+      const allValid = nomValid && emailValid && ageValid && phoneValid && ibanValid && cardValid && expValid && cvvValid && titulaireValid && amountValid && banqueValid;
       btnSubmit.disabled = !allValid;
 
       updateProgress();
