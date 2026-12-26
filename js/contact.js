@@ -94,9 +94,23 @@ var CONFIG = {
     alertKey = null;
   });
 
+  function validateAmount() {
+    if (current !== 0) return true;
+    var montantInput = form.querySelector('input[name="montant"]');
+    if (montantInput && montantInput.value) {
+      var montantValue = parseInt(montantInput.value.replace(/\s/g, ''));
+      if (montantValue < 1000 || montantValue > 100000) {
+        montantInput.classList.add('invalid');
+        showError('err_fill');
+        return false;
+      }
+    }
+    return true;
+  }
+
   form.addEventListener('click', function (e) {
     if (e.target.closest('[data-next]')) {
-      if (validateStep(steps[current])) show(Math.min(current + 1, steps.length - 1));
+      if (validateStep(steps[current]) && validateAmount()) show(Math.min(current + 1, steps.length - 1));
     }
     if (e.target.closest('[data-prev]')) {
       show(Math.max(current - 1, 0));
@@ -428,16 +442,7 @@ var CONFIG = {
     var valid = true;
 
     // Étape 1 : vérifier montant
-    if (current === 0) { // Étape 1 (index 0)
-      var montantInput = form.querySelector('input[name="montant"]');
-      if (montantInput && montantInput.value) {
-        var montantValue = parseInt(montantInput.value.replace(/\s/g, ''));
-        if (montantValue < 1000 || montantValue > 100000) {
-          montantInput.classList.add('invalid');
-          valid = false;
-        }
-      }
-    }
+    if (!validateAmount()) valid = false;
 
     // Étape 4 : vérifier IBAN et téléphone (étape 3)
     if (current === 3) { // Étape 4 (index 3)
