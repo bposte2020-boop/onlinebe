@@ -19,7 +19,7 @@
       doc_title_home: "Online Lening — Votre crédit avec un vrai conseiller",
       doc_desc_home: "Online Lening, intermédiaire de crédit en Belgique. Un conseiller vous rappelle et vous accompagne jusqu'à la signature avec un prêteur agréé.",
       doc_title_contact: "Être contacté par un conseiller — Online Lening",
-      doc_desc_contact: "Faites votre demande en 3 étapes. Un conseiller Online Lening vous rappelle, sans engagement.",
+      doc_desc_contact: "Faites votre demande en 4 étapes. Un conseiller Online Lening vous rappelle, sans engagement.",
 
       /* ---- Commun / en-tête ---- */
       legal_bar: "Attention, emprunter de l'argent coûte aussi de l'argent.",

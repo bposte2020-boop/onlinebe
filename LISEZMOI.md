@@ -7,7 +7,7 @@ Site statique en HTML, CSS et JavaScript, sans framework ni installation.
 ```
 online-lening/
 ├── index.html      Page d'accueil
-├── contact.html    Formulaire « Être contacté » en 3 étapes
+├── contact.html    Formulaire « Être contacté » en 4 étapes
 ├── css/style.css   Tous les styles et les animations
 ├── js/i18n.js      Changement de langue (FR / NL) et toutes les traductions
 ├── js/main.js      Animations au défilement (accueil)
