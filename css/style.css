@@ -10,28 +10,28 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('../fonts/inter-500.woff2') format('woff2');
+  src: url('../fonts/inter-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../fonts/inter-600.woff2') format('woff2');
+  src: url('../fonts/inter-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/inter-700.woff2') format('woff2');
+  src: url('../fonts/inter-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../fonts/inter-800.woff2') format('woff2');
+  src: url('../fonts/inter-400.woff2') format('woff2');
 }
 
 /* ============ Online Lening — styles ============ */
@@ -91,6 +91,9 @@ p { margin: 0; }
 .float3 { animation: float 5.5s ease-in-out 2s infinite; }
 .pulse { animation: pulse 1.8s ease-out infinite; }
 .spin { animation: spin 40s linear infinite; }
+.up, .js .reveal { will-change: transform, opacity; }
+.float, .float2, .float3, .spin, .rotator-inner, .lift { will-change: transform; }
+.pulse { will-change: box-shadow; }
 
 /* Apparition au défilement (activée par JS) */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
