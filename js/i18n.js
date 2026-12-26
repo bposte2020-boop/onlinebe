@@ -213,6 +213,9 @@
       contact_footer: "Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours.",
 
       /* ---- Pages légales ---- */
+      doc_title_404: "Page introuvable — Online Lening",
+      not_found_h1: "Page introuvable",
+      not_found_p: "La page demandée n'existe pas ou a été déplacée.",
       doc_title_legal: "Mentions légales — Online Lening",
       legal_h1: "Mentions légales",
       legal_date: "Dernière mise à jour : 26 décembre 2026",
@@ -460,6 +463,9 @@
       contact_footer: "Online Lening is een kredietbemiddelaar en kent zelf geen krediet toe. FSMA-inschrijving in aanvraag.",
 
       /* ---- Wettelijke pagina's ---- */
+      doc_title_404: "Pagina niet gevonden — Online Lening",
+      not_found_h1: "Pagina niet gevonden",
+      not_found_p: "De gevraagde pagina bestaat niet of is verplaatst.",
       doc_title_legal: "Wettelijke vermeldingen — Online Lening",
       legal_h1: "Wettelijke vermeldingen",
       legal_date: "Laatste update: 26 december 2026",
