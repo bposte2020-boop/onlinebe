@@ -203,6 +203,19 @@ var CONFIG = {
 
   // Formate l'input montant à la saisie
   var montantInput = form.querySelector('input[name="montant"]');
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var requestedAmount = parseInt(params.get('montant'), 10);
+    if (montantInput && requestedAmount >= 1000 && requestedAmount <= 100000) {
+      montantInput.value = formatNumber(String(requestedAmount));
+    }
+    var requestedProject = params.get('projet');
+    if (requestedProject) {
+      form.querySelectorAll('input[name="projet"]').forEach(function (input) {
+        if (input.value === requestedProject) input.checked = true;
+      });
+    }
+  } catch (error) {}
   if (montantInput) {
     montantInput.addEventListener('input', function (e) {
       var cursorPos = this.selectionStart;

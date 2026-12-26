@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="doc_title_simulator">Calculez votre mensualité — Online Lening</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="legal-bar" data-i18n="legal_bar">Attention, emprunter de l'argent coûte aussi de l'argent.</div>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html" data-i18n-aria="logo_aria" aria-label="Online Lening, accueil"><img src="img/logo.png" alt="Online Lening"></a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" data-i18n-aria="lang_aria" aria-label="Changer de langue">
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" class="lang-btn" data-lang="nl" aria-pressed="false">NL</button>
+      </div>
+      <a href="index.html" class="back-link" data-i18n="back_home">← Retour à l'accueil</a>
+    </div>
+  </div>
+</header>
+<main class="container contact-main">
+  <section class="form-card up d1">
+    <h1 data-i18n="sim_h1">Calculez votre mensualité.</h1>
+    <div class="fields">
+      <label class="field" for="sim-amount"><span data-i18n="sim_amount">Montant souhaité</span><input type="number" id="sim-amount" min="1000" max="100000" step="100" inputmode="numeric"><small data-i18n="sim_amount_help">De 1 000 € à 100 000 €</small></label>
+      <label class="field" for="sim-duration"><span data-i18n="sim_duration">Durée</span><input type="number" id="sim-duration" min="12" max="84" step="1" inputmode="numeric"><small data-i18n="sim_duration_help">De 12 à 84 mois</small></label>
+    </div>
+    <div class="example" aria-live="polite">
+      <p id="sim-empty" data-i18n="sim_empty">Renseignez un montant et une durée pour voir le résultat.</p>
+      <div id="sim-values" hidden>
+        <p><span data-i18n="sim_monthly">Mensualité</span> : <strong id="sim-monthly"></strong></p>
+        <p><span data-i18n="sim_total_cost">Coût total du crédit</span> : <strong id="sim-cost"></strong></p>
+        <p><span data-i18n="sim_total">Total à rembourser</span> : <strong id="sim-total"></strong></p>
+      </div>
+    </div>
+    <p data-i18n="sim_note">Simulation indicative, hors assurance et hors frais de dossier (0 €). TAEG fixe de 1 %. Sous réserve d'acceptation.</p>
+    <div class="step-nav end">
+      <button type="button" class="btn btn-primary" id="sim-continue" disabled><span data-i18n="sim_continue">Continuer ma demande</span></button>
+    </div>
+  </section>
+</main>
+<footer class="contact-footer">
+  <p data-i18n="contact_footer">Online Lening est un intermédiaire de crédit et n'accorde pas lui-même de crédit. Inscription FSMA en cours.</p>
+  <div class="footer-legal"><p data-i18n="foot_identity">Online Lening — <span data-address></span></p></div>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/simulator.js"></script>
+</body>
+</html>
