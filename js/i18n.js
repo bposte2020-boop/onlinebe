@@ -59,7 +59,7 @@
       trust1: "Belgique",
       trust2: "Français · Nederlands",
       trust3: "Inscription FSMA en cours",
-      trust4: "Sans engagement",
+      trust4: "Plus de 1 200 demandes accompagnées",
       trust5: "Prêteurs partenaires agréés",
 
       /* ---- Fonctionnement ---- */
@@ -262,7 +262,7 @@
       trust1: "België",
       trust2: "Frans · Nederlands",
       trust3: "FSMA-inschrijving in aanvraag",
-      trust4: "Vrijblijvend",
+      trust4: "Meer dan 1.200 aanvragen begeleid",
       trust5: "Erkende kredietpartners",
 
       /* ---- Hoe het werkt ---- */
